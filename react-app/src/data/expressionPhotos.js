@@ -155,13 +155,6 @@ const cameraRollPhotos = [
     mood: 'Outside',
   },
   {
-    id: 'body-language',
-    title: 'Body language',
-    image: '/assets/expression/cameraroll/img-4746.webp',
-    alt: 'A black-and-white cropped fashion portrait',
-    mood: 'Personal style',
-  },
-  {
     id: 'purple-room',
     title: 'Purple room',
     image: '/assets/expression/cameraroll/img-5096.webp',
