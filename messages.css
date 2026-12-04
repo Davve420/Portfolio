@@ -13,6 +13,132 @@ body[data-page="messages"] {
     font-family: 'Outfit', sans-serif;
 }
 
+html.star-notes-embedded,
+html.star-notes-embedded body {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+html.star-notes-embedded header,
+html.star-notes-embedded .footercontainer,
+html.star-notes-embedded .mini-shell {
+    display: none;
+}
+
+html.star-notes-embedded .starfield {
+    background:
+        radial-gradient(ellipse at 28% 32%, rgba(104, 72, 112, 0.28), transparent 38%),
+        radial-gradient(ellipse at 76% 70%, rgba(112, 79, 102, 0.18), transparent 42%),
+        linear-gradient(145deg, #100b18 0%, #08080f 62%, #030208 100%);
+}
+
+html.star-notes-embedded .bg-star {
+    background: rgba(255, 239, 203, 0.7);
+}
+
+html.star-notes-embedded .field-hint p {
+    color: rgba(239, 220, 205, 0.62);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+}
+
+html.star-notes-embedded .counter-number,
+html.star-notes-embedded .star-counter .counter-label {
+    color: rgba(240, 213, 175, 0.72);
+}
+
+html.star-notes-embedded .star-dot {
+    background: #f6e3b8;
+    box-shadow: 0 0 7px #f6e3b8, 0 0 18px rgba(234, 181, 164, 0.52);
+}
+
+html.star-notes-embedded .note-star:hover .star-dot,
+html.star-notes-embedded .note-star.is-open .star-dot {
+    background: #fff4d7;
+    box-shadow: 0 0 10px #fff4d7, 0 0 24px #eab5a4, 0 0 44px rgba(198, 184, 237, 0.58);
+}
+
+html.star-notes-embedded .star-pulse {
+    border-color: rgba(234, 181, 164, 0.22);
+}
+
+html.star-notes-embedded .star-popup,
+html.star-notes-embedded .mobile-note-card {
+    background: linear-gradient(180deg, rgba(34, 24, 40, 0.97), rgba(12, 11, 20, 0.98));
+    border-color: rgba(198, 184, 237, 0.34);
+    box-shadow: 0 12px 30px rgba(2, 5, 11, 0.5), 0 0 24px rgba(198, 184, 237, 0.08) inset;
+}
+
+html.star-notes-embedded .popup-author,
+html.star-notes-embedded .mobile-note-author {
+    color: rgba(231, 204, 145, 0.9);
+}
+
+html.star-notes-embedded .popup-msg,
+html.star-notes-embedded .mobile-note-message {
+    color: rgba(248, 235, 229, 0.95);
+}
+
+html.star-notes-embedded .note-card {
+    background: linear-gradient(180deg, rgba(34, 24, 40, 0.99), rgba(12, 11, 20, 0.99));
+    border-color: rgba(198, 184, 237, 0.34);
+    box-shadow: 0 -18px 42px rgba(4, 8, 16, 0.58), 0 0 35px rgba(198, 184, 237, 0.08);
+}
+
+html.star-notes-embedded .note-card-title {
+    color: #f4e6f0;
+    font-family: 'Cinzel', serif;
+}
+
+html.star-notes-embedded #plant-form input[type="text"],
+html.star-notes-embedded #plant-form textarea,
+html.star-notes-embedded .gif-search-row input {
+    background: rgba(14, 12, 22, 0.86);
+    border-color: rgba(198, 184, 237, 0.26);
+    color: rgba(248, 235, 229, 0.94);
+}
+
+html.star-notes-embedded #plant-form input[type="text"]:focus,
+html.star-notes-embedded #plant-form textarea:focus,
+html.star-notes-embedded .gif-search-row input:focus {
+    border-color: rgba(231, 204, 145, 0.62);
+    box-shadow: 0 0 0 1px rgba(231, 204, 145, 0.16), 0 0 18px rgba(198, 184, 237, 0.14);
+}
+
+html.star-notes-embedded #plant-form input[type="text"]::placeholder,
+html.star-notes-embedded #plant-form textarea::placeholder,
+html.star-notes-embedded .gif-search-row input::placeholder {
+    color: rgba(231, 204, 145, 0.58);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+}
+
+html.star-notes-embedded .btn-plant,
+html.star-notes-embedded .plant-btn {
+    background: rgba(42, 31, 47, 0.78);
+    border-color: rgba(231, 204, 145, 0.42);
+    color: #f5e6d3;
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: 0.04em;
+}
+
+html.star-notes-embedded .btn-plant:hover,
+html.star-notes-embedded .plant-btn:hover {
+    background: rgba(67, 47, 68, 0.88);
+    border-color: rgba(231, 204, 145, 0.7);
+    color: #fff4d7;
+    box-shadow: 0 6px 25px rgba(159, 112, 154, 0.22);
+}
+
+html.star-notes-embedded .audio-toggle {
+    border-color: rgba(198, 184, 237, 0.28);
+    color: #f0d5af;
+}
+
 /* Starfield fills the whole viewport */
 .starfield {
     position: fixed;

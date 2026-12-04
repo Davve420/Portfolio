@@ -4,8 +4,8 @@ import { shrineCategories } from './data/shrineCategories'
 import { shrineTopTracks } from './data/shrineTopTracks'
 import { expressionPhotos } from './data/expressionPhotos'
 import shrineEntries from './data/shrineEntries.json'
+import DiscordCommunityPage from './components/DiscordCommunityPage'
 import projectsPortal from './assets/projects-portal.gif'
-import futureCity from './assets/expression/futurecity.png'
 import './App.css'
 
 const StarNotes = lazy(() => import('./components/StarNotes'))
@@ -51,6 +51,20 @@ function useHashRoute() {
     window.addEventListener('hashchange', handleHashChange)
     return () => window.removeEventListener('hashchange', handleHashChange)
   }, [])
+
+  useEffect(() => {
+    const pageTitles = {
+      home: 'Davi.n3t',
+      discord: 'The Tribe — DaviN3t',
+      music: 'Digital Shrine — DaviN3t',
+      expression: 'Expression — DaviN3t',
+      fashion: 'Expression — DaviN3t',
+      portfolio: 'Work & Collaboration — DaviN3t',
+      about: 'Work & Collaboration — DaviN3t',
+      projects: 'Projects — DaviN3t',
+    }
+    document.title = pageTitles[route] || pageTitles.home
+  }, [route])
 
   return route
 }
@@ -110,7 +124,7 @@ function PortalCard({ portal }) {
 // Startsidan består medvetet av tre delar:
 // 1. En centrerad introduktion.
 // 2. En kort prompt som förklarar vad sidan är.
-// 3. Tre portaler som skapas från datafilen.
+// 3. Portaler som skapas från datafilen.
 //
 // När du vill designa vidare börjar du främst i App.css under "LANDING PAGE".
 function SpaceLandingPage() {
@@ -532,39 +546,27 @@ function PortfolioView() {
   )
 }
 
-const expressionPieces = [
+const expressionStyleStory = [
   {
-    id: 'self',
+    id: 'language',
     number: '01',
-    label: 'The self, in soft focus',
-    medium: 'Self portrait · ongoing',
-    image: '/assets/hero-davi.jpeg',
-    alt: 'A creative portrait of Davi',
-    note: 'Identity is not a finished image. It is something I get to keep becoming.',
-    question: 'What do you see when you stop trying to name it?',
-    color: 'rose',
+    label: 'Finding a language',
+    text: 'Clothes became a way to say things before I had the words for them. Dark tones, streetwear and a little grunge gave me a vocabulary for feelings that could otherwise stay invisible.',
+    detail: 'Not a costume. A way to feel present.',
   },
   {
-    id: 'future',
+    id: 'becoming',
     number: '02',
-    label: 'Dressing for a possible future',
-    medium: 'Solar punk · visual study',
-    image: '/legacy/pictures/solarpunk/solarpunkfashion.jpg',
-    alt: 'A solar punk fashion study',
-    note: 'A little world where self-expression and care for the future can exist together.',
-    question: 'What would you wear if the future felt kind?',
-    color: 'green',
+    label: 'Trying on becoming',
+    text: 'My style has never been one fixed identity. It changes with my moods, the places I move through and the person I am slowly learning to recognize. Trying something new can feel like meeting myself again.',
+    detail: 'Change is evidence, not contradiction.',
   },
   {
-    id: 'worlds',
+    id: 'freedom',
     number: '03',
-    label: 'A city from another future',
-    medium: 'Neo-baroque · imagined city',
-    image: futureCity,
-    alt: 'A glowing neo-baroque city of spires, gardens and ornate towers at dusk',
-    note: 'A future with a little more ornament, drama and room for wonder.',
-    question: 'What kind of future would you want to wander through?',
-    color: 'blue',
+    label: 'Making room for freedom',
+    text: 'Now I want expression to feel less like a performance and more like a return to myself. To dress in a way that makes room for softness, strangeness and joy—and to let other people do the same.',
+    detail: 'There is no wrong way to be seen.',
   },
 ]
 
@@ -576,11 +578,11 @@ const cameraEffects = [
 ]
 
 function ExpressionRoom() {
-  const [activePieceId, setActivePieceId] = useState(expressionPieces[0].id)
   const [activePhotoId, setActivePhotoId] = useState(expressionPhotos[0].id)
   const [activeEffects, setActiveEffects] = useState([])
-  const activePiece = expressionPieces.find((piece) => piece.id === activePieceId) || expressionPieces[0]
+  const [activeStyleStoryId, setActiveStyleStoryId] = useState(expressionStyleStory[0].id)
   const activePhoto = expressionPhotos.find((photo) => photo.id === activePhotoId) || expressionPhotos[0]
+  const activeStyleStory = expressionStyleStory.find((story) => story.id === activeStyleStoryId) || expressionStyleStory[0]
   const imageFilter = activeEffects
     .map((effectId) => cameraEffects.find((effect) => effect.id === effectId)?.filter)
     .filter(Boolean)
@@ -592,27 +594,6 @@ function ExpressionRoom() {
         ? currentEffects.filter((activeEffect) => activeEffect !== effectId)
         : [...currentEffects, effectId]
     ))
-  }
-
-  function moveExpressionField(event) {
-    if (event.pointerType === 'touch') {
-      return
-    }
-
-    const bounds = event.currentTarget.getBoundingClientRect()
-    const x = (event.clientX - bounds.left) / bounds.width
-    const y = (event.clientY - bounds.top) / bounds.height
-    event.currentTarget.style.setProperty('--field-x', `${x * 100}%`)
-    event.currentTarget.style.setProperty('--field-y', `${y * 100}%`)
-    event.currentTarget.style.setProperty('--tilt-x', `${(0.5 - y) * 4}deg`)
-    event.currentTarget.style.setProperty('--tilt-y', `${(x - 0.5) * 4}deg`)
-  }
-
-  function resetExpressionField(event) {
-    event.currentTarget.style.setProperty('--field-x', '50%')
-    event.currentTarget.style.setProperty('--field-y', '50%')
-    event.currentTarget.style.setProperty('--tilt-x', '0deg')
-    event.currentTarget.style.setProperty('--tilt-y', '0deg')
   }
 
   return (
@@ -630,78 +611,35 @@ function ExpressionRoom() {
         </p>
       </header>
 
-      <div className={`expression-spread expression-spread--${activePiece.color}`}>
-        <div className="expression-image">
-          <img src={activePiece.image} alt={activePiece.alt} />
-          <span className="expression-image__stamp" aria-hidden="true">D / N3T<br />∞</span>
-          <span className="expression-image__caption">{activePiece.medium}</span>
-          <span className="expression-image__number" aria-hidden="true">{activePiece.number}</span>
-        </div>
-
-        <div className="expression-note">
-          <p className="expression-note__eyebrow">A fragment from the archive <span>✳</span></p>
-          <h2>{activePiece.label}</h2>
-          <p className="expression-note__body">{activePiece.note}</p>
-          <p className="expression-note__question">{activePiece.question}</p>
-          <div className="expression-index" aria-label="Choose a fragment">
-            {expressionPieces.map((piece) => (
-              <button
-                className={`expression-index__item ${piece.id === activePiece.id ? 'is-active' : ''}`}
-                type="button"
-                key={piece.id}
-                aria-pressed={piece.id === activePiece.id}
-                onClick={() => setActivePieceId(piece.id)}
-              >
-                <span>{piece.number}</span>
-                <span>{piece.label}</span>
-                <span aria-hidden="true">↗</span>
-              </button>
-            ))}
-          </div>
-          <p className="expression-note__footnote">A small collection. Open to interpretation.</p>
-        </div>
-      </div>
-
-      <section className="expression-orbit" aria-labelledby="expression-orbit-title">
-        <header className="expression-orbit__heading">
-          <div>
-            <p className="eyebrow">Follow a thread</p>
-            <h2 id="expression-orbit-title">A map of becoming</h2>
-          </div>
-          <p>Move through the field, or choose a point to return to its fragment.</p>
+      <section className="expression-story" aria-labelledby="expression-story-title">
+        <header className="expression-story__heading">
+          <p className="eyebrow">A style story</p>
+          <h2 id="expression-story-title">How expression became a way back to myself.</h2>
         </header>
-        <div
-          className="expression-orbit__stage"
-          onPointerMove={moveExpressionField}
-          onPointerLeave={resetExpressionField}
-        >
-          <div className="expression-orbit__field" aria-hidden="true">
-            <span className="expression-orbit__track expression-orbit__track--outer" />
-            <span className="expression-orbit__track expression-orbit__track--inner" />
-            <span className="expression-orbit__core">
-              <span>still</span>
-              <strong>becoming</strong>
-              <span aria-hidden="true">✳</span>
-            </span>
-          </div>
-          <div className="expression-orbit__points" role="group" aria-label="Explore the story fragments">
-            {expressionPieces.map((piece) => (
+
+        <div className="expression-story__layout">
+          <nav className="expression-story__chapters" aria-label="Read the style story">
+            {expressionStyleStory.map((story) => (
               <button
-                className={`expression-orbit__point ${piece.id === activePiece.id ? 'is-active' : ''}`}
+                className={`expression-story__chapter ${story.id === activeStyleStory.id ? 'is-active' : ''}`}
                 type="button"
-                key={piece.id}
-                aria-pressed={piece.id === activePiece.id}
-                onClick={() => setActivePieceId(piece.id)}
+                key={story.id}
+                aria-pressed={story.id === activeStyleStory.id}
+                onClick={() => setActiveStyleStoryId(story.id)}
               >
-                <span className="expression-orbit__point-number">{piece.number}</span>
-                <span>{piece.label}</span>
+                <span>{story.number}</span>
+                <strong>{story.label}</strong>
               </button>
             ))}
-          </div>
+          </nav>
+
+          <article className="expression-story__card" aria-live="polite">
+            <p className="expression-story__number">{activeStyleStory.number}</p>
+            <h3>{activeStyleStory.label}</h3>
+            <p>{activeStyleStory.text}</p>
+            <p className="expression-story__detail">{activeStyleStory.detail}</p>
+          </article>
         </div>
-        <p className="expression-orbit__caption" aria-live="polite">
-          Current fragment <span>{activePiece.number}</span> / {activePiece.label}
-        </p>
       </section>
 
       <section className="expression-camera" aria-labelledby="expression-camera-title">
@@ -788,23 +726,6 @@ function ExpressionRoom() {
         <span>Some things are better felt than explained.</span>
         <span>Made of memory, instinct & becoming <b aria-hidden="true">✳</b></span>
       </footer>
-    </section>
-  )
-}
-
-function Soundtrack() {
-  return (
-    <section className="soundtrack-section" id="soundtrack" aria-labelledby="soundtrack-title">
-      <div>
-        <p className="eyebrow">{siteContent.soundtrack.label}</p>
-        <h2 id="soundtrack-title">{siteContent.soundtrack.title}</h2>
-        <p>{siteContent.soundtrack.description}</p>
-      </div>
-      <div className="soundtrack-card">
-        <span>Listening mood</span>
-        <strong>{siteContent.soundtrack.mood}</strong>
-        <a className="button button-primary" href={siteContent.soundtrack.link} target="_blank" rel="noreferrer">Open Spotify</a>
-      </div>
     </section>
   )
 }
@@ -915,72 +836,61 @@ function AboutPage() {
     <>
       <section className="about-hero" aria-labelledby="about-title">
         <div>
-          <p className="eyebrow">Who I am</p>
+          <p className="eyebrow">{siteContent.about.eyebrow}</p>
           <h1 id="about-title">{siteContent.about.title}</h1>
           <p>{siteContent.about.intro}</p>
         </div>
         <img src="/assets/hero-davi.jpeg" alt="Davi in a creative portrait" />
       </section>
-      <section className="quote-panel" aria-label="Personal quote"><span>“</span><p>{siteContent.about.quote}</p></section>
+      <section className="quote-panel" aria-label="Creative direction"><span>“</span><p>{siteContent.about.quote}</p></section>
       <ProjectPreview />
       <section className="about-section" id="more-about-me" aria-labelledby="more-about-title">
         <div className="section-heading">
-          <p className="eyebrow">More about me</p>
-          <h2 id="more-about-title">Why I build, what drives me, and where spirituality meets code.</h2>
+          <p className="eyebrow">The bigger picture</p>
+          <h2 id="more-about-title">What draws me to this work, and where I hope it can lead.</h2>
         </div>
         <div className="identity-grid">
           {siteContent.about.identity.map((item) => <article className="info-card" key={item.title}><h3>{item.title}</h3><p>{item.text}</p></article>)}
         </div>
       </section>
-      <section className="about-section" aria-labelledby="build-title">
-        <div className="section-heading"><p className="eyebrow">What I build</p><h2 id="build-title">Software, interactive experiences, and community spaces.</h2></div>
-        <div className="identity-grid">
-          {siteContent.about.buildAreas.map((item) => <article className="info-card" key={item.title}><h3>{item.title}</h3><p>{item.text}</p></article>)}
+      <section className="about-section" id="my-approach" aria-labelledby="approach-title">
+        <div className="section-heading">
+          <p className="eyebrow">My approach</p>
+          <h2 id="approach-title">Understand the feeling. Explore the form. Make it real.</h2>
+        </div>
+        <ol className="approach-list">
+          {siteContent.about.approach.map((step) => (
+            <li className="approach-step" key={step.number}>
+              <span className="approach-step__number">{step.number}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="about-section" id="skills" aria-labelledby="skills-title">
+        <div className="section-heading">
+          <p className="eyebrow">Things I work with</p>
+          <h2 id="skills-title">A growing toolkit across design and frontend.</h2>
+        </div>
+        <div className="skill-groups">
+          {siteContent.about.skillGroups.map((group) => (
+            <article className="skill-group" key={group.title}>
+              <h3>{group.title}</h3>
+              <ul className="skill-tags">
+                {group.items.map((skill) => <li key={skill}>{skill}</li>)}
+              </ul>
+            </article>
+          ))}
         </div>
       </section>
       <section className="about-section" id="lia-focus" aria-labelledby="looking-title">
-        <div className="section-heading"><p className="eyebrow">What I am looking for</p><h2 id="looking-title">Collaborations, opportunities, and connections.</h2></div>
-        <div className="identity-grid">
+        <div className="section-heading"><p className="eyebrow">Work & collaboration</p><h2 id="looking-title">A place to learn, contribute, and make something with care.</h2></div>
+        <div className="opportunity-grid">
           {siteContent.about.opportunities.map((item) => <article className="info-card" key={item.title}><h3>{item.title}</h3><p>{item.text}</p><span className="card-tag">{item.tag}</span></article>)}
         </div>
       </section>
       <ContactForm />
-    </>
-  )
-}
-
-function HomePage() {
-  return (
-    <>
-      <section className="hero-section" id="top" aria-labelledby="hero-title">
-        <div className="hero-orbit" aria-hidden="true"></div>
-        <img className="hero-image" src="/assets/hero-davi.jpeg" alt="Davi in a creative portrait" />
-        <div className="hero-copy">
-          <p className="eyebrow">{siteContent.hero.eyebrow}</p>
-          <h1 id="hero-title">{siteContent.hero.title}</h1>
-          <p className="hero-description">{siteContent.hero.description}</p>
-          <div className="hero-actions">
-            <a className="button button-primary" href="#about">Explore the work</a>
-            <a className="button button-quiet" href="#about">About me</a>
-          </div>
-        </div>
-        <p className="hero-note">{siteContent.brand} / 2026</p>
-      </section>
-      <section className="values-section" aria-label="Creative values">
-        <p className="eyebrow">The frequency</p>
-        <div className="value-list">{siteContent.values.map((value) => <span key={value}>{value}</span>)}</div>
-      </section>
-      <section className="work-section" aria-labelledby="work-title">
-        <div className="section-heading">
-          <p className="eyebrow">What I make</p>
-          <h2 id="work-title">Digital experiments with a human pulse.</h2>
-        </div>
-        <div className="project-grid project-grid-featured">
-          {siteContent.projects.slice(0, 4).map((project) => <ProjectCard project={project} key={project.number} />)}
-        </div>
-        <a className="text-link" href="#about">See the full build deck <span aria-hidden="true">→</span></a>
-      </section>
-      <Soundtrack />
     </>
   )
 }
@@ -1014,6 +924,7 @@ function App() {
   // Det är det stora React-flödet: state från URL --> komponenten som renderas.
   const page =
     route === 'music' ? <MusicRoom /> :
+    route === 'discord' ? <DiscordCommunityPage /> :
     route === 'expression' || route === 'fashion' ? <ExpressionRoom /> :
     route === 'portfolio' ? <PortfolioView /> :
     route === 'about' ? <AboutPage /> :

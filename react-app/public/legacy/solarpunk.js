@@ -1,32 +1,10 @@
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
-import {
-    collection,
-    doc,
-    getCountFromServer,
-    getDoc,
-    getFirestore,
-    serverTimestamp,
-    setDoc,
-} from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
-
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // Solar Punk Page - Interactivity & Animations
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 const LOCAL_COUNTER_KEY = 'solarpunk-joins-local';
-const LOCAL_JOINED_HASH_KEY = 'solarpunk-joined-hash-v1';
-
-const firebaseConfig = {
-    apiKey: 'AIzaSyB3alvPDXcZswkuRPsoSyC1ANE9yrStPAc',
-    authDomain: 'davin3t.firebaseapp.com',
-    projectId: 'davin3t',
-    storageBucket: 'davin3t.firebasestorage.app',
-    messagingSenderId: '658896745127',
-    appId: '1:658896745127:web:29f1082849c034c1b86182'
-};
-
-let commitmentsCollection = null;
-let usesFirebase = false;
+const LOCAL_JOINED_KEY = 'solarpunk-joined-v2';
+const LEGACY_JOINED_HASH_KEY = 'solarpunk-joined-hash-v1';
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // SCROLL REVEAL - Cards fade in as you scroll
@@ -86,17 +64,24 @@ function setLocalCounter(value) {
     }
 }
 
-function hasJoinedHash() {
+function hasJoined() {
     try {
-        return Boolean(localStorage.getItem(LOCAL_JOINED_HASH_KEY));
+        const joined = localStorage.getItem(LOCAL_JOINED_KEY) === '1' ||
+            Boolean(localStorage.getItem(LEGACY_JOINED_HASH_KEY));
+        if (joined) {
+            localStorage.setItem(LOCAL_JOINED_KEY, '1');
+            localStorage.removeItem(LEGACY_JOINED_HASH_KEY);
+        }
+        return joined;
     } catch {
         return false;
     }
 }
 
-function markJoinedHash(hashValue) {
+function markJoined() {
     try {
-        localStorage.setItem(LOCAL_JOINED_HASH_KEY, hashValue);
+        localStorage.setItem(LOCAL_JOINED_KEY, '1');
+        localStorage.removeItem(LEGACY_JOINED_HASH_KEY);
     } catch {
         console.warn('Could not save joined state to localStorage');
     }
@@ -106,7 +91,7 @@ function markJoinedHash(hashValue) {
  * Increment counter and update display
  */
 function incrementCounter() {
-    if (hasJoinedHash()) {
+    if (hasJoined()) {
         return getLocalCounter();
     }
 
@@ -137,40 +122,21 @@ function updateCounterDisplay(count) {
 /**
  * Setup join button
  */
-async function setupFirebase() {
-    try {
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        commitmentsCollection = collection(db, 'solarpunk_commitments');
-        usesFirebase = true;
-    } catch (error) {
-        usesFirebase = false;
-        console.warn('Firebase unavailable, using local fallback counter.', error);
-    }
-}
-
 function normalizeEmail(value) {
     return String(value || '').trim().toLowerCase();
 }
 
-async function sha256Hex(value) {
-    const encoder = new TextEncoder();
-    const bytes = encoder.encode(value);
-    const digest = await crypto.subtle.digest('SHA-256', bytes);
-    const digestArray = Array.from(new Uint8Array(digest));
-    return digestArray.map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-
 async function getGlobalCommitCount() {
-    if (!usesFirebase || !commitmentsCollection) {
-        return getLocalCounter();
-    }
-
     try {
-        const countSnap = await getCountFromServer(commitmentsCollection);
-        return countSnap.data().count || 0;
+        const response = await fetch('/.netlify/functions/solarpunk');
+        if (!response.ok) throw new Error(`Counter returned ${response.status}.`);
+        const result = await response.json();
+        if (!Number.isSafeInteger(result.count) || result.count < 0) {
+            throw new Error('Counter returned an invalid value.');
+        }
+        return result.count;
     } catch (error) {
-        console.warn('Could not load Firestore count, falling back to local.', error);
+        console.warn('Could not load the shared Solar Punk counter, using the local value.', error);
         return getLocalCounter();
     }
 }
@@ -182,24 +148,24 @@ function setupJoinButton() {
     const joinFeedback = document.getElementById('join-feedback');
     if (!joinButton || !joinForm || !joinEmail) return;
 
-    const applyJoinedState = () => {
+    const applyJoinedState = (message = 'Your sign-up is already saved in this browser.') => {
         joinButton.disabled = true;
         joinEmail.disabled = true;
         joinButton.textContent = '✓ Already registered';
         if (joinFeedback) {
             joinFeedback.className = 'join-feedback is-info';
-            joinFeedback.textContent = 'Your sign-up is already saved in this browser.';
+            joinFeedback.textContent = message;
         }
     };
 
-    if (hasJoinedHash()) {
+    if (hasJoined()) {
         applyJoinedState();
     }
 
     joinForm.addEventListener('submit', async (event) => {
         event.preventDefault();
 
-        if (hasJoinedHash()) {
+        if (hasJoined()) {
             applyJoinedState();
             return;
         }
@@ -215,53 +181,52 @@ function setupJoinButton() {
         joinButton.textContent = 'Saving...';
 
         try {
-            if (usesFirebase && commitmentsCollection) {
-                const emailHash = await sha256Hex(email);
-                const commitmentRef = doc(commitmentsCollection, emailHash);
-                const existing = await getDoc(commitmentRef);
+            const response = await fetch('/.netlify/functions/solarpunk', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email })
+            });
+            if (response.status === 429) {
+                const error = new Error('Too many sign-up attempts.');
+                error.code = 'rate-limit';
+                throw error;
+            }
+            if (response.status === 400) {
+                const error = new Error('Enter a valid email address.');
+                error.code = 'invalid-email';
+                throw error;
+            }
+            if (!response.ok) throw new Error(`Sign-up returned ${response.status}.`);
 
-                if (existing.exists()) {
-                    markJoinedHash(emailHash);
-                    applyJoinedState();
-                    return;
-                }
-
-                await setDoc(commitmentRef, {
-                    emailHash,
-                    source: 'website',
-                    createdAt: serverTimestamp()
-                });
-
-                markJoinedHash(emailHash);
-                const total = await getGlobalCommitCount();
-                updateCounterDisplay(total);
-
-                joinButton.textContent = '✓ You\'re in!';
-                joinEmail.disabled = true;
+            markJoined();
+            const total = await getGlobalCommitCount();
+            updateCounterDisplay(total);
+            applyJoinedState('Thank you. Your sign-up is on the list.');
+            if (joinFeedback) {
+                joinFeedback.className = 'join-feedback is-success';
+            }
+        } catch (error) {
+            if (error.code === 'rate-limit' || error.code === 'invalid-email') {
+                joinButton.disabled = false;
+                joinButton.textContent = 'Sign up ✨';
                 if (joinFeedback) {
-                    joinFeedback.className = 'join-feedback is-success';
-                    joinFeedback.textContent = 'Thank you. You are now part of the Solar Punk counter.';
+                    joinFeedback.className = 'join-feedback is-error';
+                    joinFeedback.textContent = error.message;
                 }
                 return;
             }
 
-            const count = incrementCounter();
-            markJoinedHash('local-only');
-            updateCounterDisplay(count);
-            joinButton.textContent = '✓ You\'re in!';
-            joinEmail.disabled = true;
-            if (joinFeedback) {
-                joinFeedback.className = 'join-feedback is-success';
-                joinFeedback.textContent = 'Saved locally for now. Firebase is not available at the moment.';
-            }
-        } catch (error) {
-            joinButton.disabled = false;
-            joinButton.textContent = 'Sign up ✨';
-            if (joinFeedback) {
-                joinFeedback.className = 'join-feedback is-error';
-                joinFeedback.textContent = 'Could not save your sign-up right now. Please try again.';
-            }
             console.error('Solar Punk sign-up failed:', error);
+            const count = incrementCounter();
+            markJoined();
+            updateCounterDisplay(count);
+            joinButton.disabled = true;
+            joinEmail.disabled = true;
+            joinButton.textContent = '✓ Saved locally';
+            if (joinFeedback) {
+                joinFeedback.className = 'join-feedback is-info';
+                joinFeedback.textContent = 'The shared sign-up service is unavailable. This is saved only in this browser.';
+            }
         }
     });
 }
@@ -280,15 +245,8 @@ async function initializeCounter() {
 
 document.addEventListener('DOMContentLoaded', () => {
     initScrollReveal();
-
-    setupFirebase()
-        .then(initializeCounter)
-        .then(setupJoinButton)
-        .catch((error) => {
-            console.error('Solar Punk init issue:', error);
-            updateCounterDisplay(getLocalCounter());
-            setupJoinButton();
-        });
+    setupJoinButton();
+    initializeCounter();
 });
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -299,7 +257,6 @@ if (window.location.search.includes('debug')) {
     setTimeout(() => {
         console.log('📊 Solar Punk Debug Info:');
         console.log('  Local joins:', getLocalCounter());
-        console.log('  Firebase enabled:', usesFirebase);
         console.log('  All localStorage keys:', Object.keys(localStorage));
     }, 500);
 }

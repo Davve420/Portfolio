@@ -17,7 +17,7 @@
     <link rel="icon" type="image/png" href="pictures/dvd.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Outfit:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600&family=Exo+2:wght@400;500;600;700&family=Outfit:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="globalstyle.css">
     <link rel="stylesheet" href="messages.css?v=20260406-4">
     <title>DaviN3t — Community deck</title>
@@ -34,7 +34,7 @@
 
         <!-- Center hint — fades once stars exist -->
         <div class="field-hint" id="field-hint" aria-live="polite">
-            <p>Every star is a message from a visitor</p>
+            <p>Every star holds a little message</p>
         </div>
 
         <!-- User-planted note stars -->
@@ -68,16 +68,16 @@
 
             <form id="plant-form" novalidate>
                 <label for="note-author" class="sr-only">Your name</label>
-                <input type="text" id="note-author" placeholder="Callsign (optional)" maxlength="32" autocomplete="off" spellcheck="false">
+                <input type="text" id="note-author" placeholder="Your name (optional)" maxlength="32" autocomplete="off" spellcheck="false">
 
                 <label for="note-message" class="sr-only">Message</label>
-                <textarea id="note-message" placeholder="Transmit your message…" maxlength="280" required rows="3"></textarea>
+                <textarea id="note-message" placeholder="Leave a blessing or a small note…" maxlength="280" required rows="3"></textarea>
                 <small class="char-count"><span id="char-count">0</span>/280</small>
 
                 <!-- Optional GIF search -->
                 <div class="gif-section">
                     <div class="gif-search-row">
-                        <input type="text" id="gif-query" placeholder="Search signal GIF (optional)" autocomplete="off">
+                        <input type="text" id="gif-query" placeholder="Find a little image (optional)" autocomplete="off">
                         <button type="button" id="gif-search-btn" class="btn-secondary">GIF</button>
                     </div>
                     <div class="gif-results" id="gif-results" aria-live="polite"></div>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320" fill="none">
+  <defs>
+    <linearGradient id="rim" x1="38" y1="78" x2="202" y2="244" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#75E1FF"/>
+      <stop offset=".48" stop-color="#F5E9FF"/>
+      <stop offset="1" stop-color="#9B74FF"/>
+    </linearGradient>
+    <radialGradient id="inside" cx="0" cy="0" r="1" gradientTransform="matrix(0 136 -75 0 120 160)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17122B"/>
+      <stop offset=".76" stop-color="#070914"/>
+      <stop offset="1" stop-color="#111326"/>
+    </radialGradient>
+    <filter id="soft-glow" x="12" y="12" width="216" height="296" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+  <ellipse cx="120" cy="160" rx="76" ry="137" fill="url(#rim)" opacity=".42" filter="url(#soft-glow)"/>
+  <ellipse cx="120" cy="160" rx="72" ry="132" fill="url(#inside)" stroke="url(#rim)" stroke-width="7"/>
+  <ellipse cx="120" cy="160" rx="63" ry="122" stroke="#F1E8FF" stroke-opacity=".48" stroke-width="1.5"/>
+  <ellipse cx="120" cy="160" rx="68" ry="127" stroke="#8EDFFF" stroke-opacity=".72" stroke-width="2" stroke-dasharray="34 250">
+    <animate attributeName="stroke-dashoffset" from="0" to="568" dur="16s" repeatCount="indefinite"/>
+  </ellipse>
+  <path d="M81 63c-13 30-19 63-19 97 0 36 7 70 21 100" stroke="#A8EEFF" stroke-opacity=".42" stroke-width="2"/>
+  <path d="M160 54c15 32 22 68 20 105-1 35-9 68-24 98" stroke="#D8BBFF" stroke-opacity=".36" stroke-width="2"/>
+</svg>

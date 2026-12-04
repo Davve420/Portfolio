@@ -16,6 +16,10 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import { getFirestore, collection, addDoc, getDocs, onSnapshot, query, orderBy, limit, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
+if (window.parent !== window) {
+    document.documentElement.classList.add('star-notes-embedded');
+}
+
 // ── CONFIG ─────────────────────────────────
 const firebaseConfig = {
     apiKey: "AIzaSyB3alvPDXcZswkuRPsoSyC1ANE9yrStPAc",
@@ -420,7 +424,7 @@ function enterPlacementMode() {
     plantBtn.classList.add('is-placing');
     if (plantBtnLabel) plantBtnLabel.textContent = 'Cancel';
     const hintP = fieldHint.querySelector('p');
-    if (hintP) hintP.textContent = 'Tap anywhere on the map to create your star';
+    if (hintP) hintP.textContent = 'Choose a place in the sky for your star';
     fieldHint.classList.remove('hint-hide');
 }
 
@@ -430,7 +434,7 @@ function exitPlacementMode() {
     plantBtn.classList.remove('is-placing');
     if (plantBtnLabel) plantBtnLabel.textContent = 'Create a star';
     const hintP = fieldHint.querySelector('p');
-    if (hintP) hintP.textContent = 'Every star is a message from a visitor';
+    if (hintP) hintP.textContent = 'Every star holds a little message';
     if (+counterNumber.textContent > 0) fieldHint.classList.add('hint-hide');
 }
 
@@ -472,6 +476,7 @@ document.addEventListener('keydown', e => {
         if (!noteOverlay.hidden) closeForm();
         else if (!mobileNoteOverlay.hidden) closeMobileNote();
         else if (placementMode) exitPlacementMode();
+        else if (window.parent !== window) window.parent.postMessage({ type: 'star-notes-close' }, window.location.origin);
     }
 });
 plantBtn.addEventListener('click', () => {

@@ -3,22 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="DaviN3t is a gothic-cosmic portfolio featuring style, music and interactive projects.">
+    <meta name="description" content="DaviN3t is a personal creative portfolio for digital work, ideas, and connection.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="DaviN3t">
-    <meta property="og:description" content="A gothic-cosmic portfolio featuring style, music and interactive projects.">
+    <meta property="og:description" content="A personal creative portfolio for digital work, ideas, and connection.">
     <meta property="og:url" content="https://davinet.netlify.app/">
     <meta property="og:image" content="https://davinet.netlify.app/pictures/GrungeDavi.JPEG">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:site_name" content="DaviN3t">
     <meta name="twitter:title" content="DaviN3t">
-    <meta name="twitter:description" content="A gothic-cosmic portfolio featuring style, music and interactive projects.">
+    <meta name="twitter:description" content="A personal creative portfolio for digital work, ideas, and connection.">
     <meta name="twitter:image" content="https://davinet.netlify.app/pictures/GrungeDavi.JPEG">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
     <link rel="icon" type="image/png" href="pictures/dvd.jpg">
     <link rel="stylesheet" href="globalstyle.css">
     <link rel="stylesheet" href="indexstyle.css">
@@ -26,52 +26,69 @@
 </head>
 <body data-page="index">
     <div class="warp-overlay" aria-hidden="true"></div>
+
     <main class="space-home">
-        <section class="welcome-gate intro-slide" id="welcome-gate" aria-label="Immersive welcome">
-            <p class="eyebrow">Welcome to my space</p>
-            <h1 class="gate-title">This is a space for becoming.</h1>
-            <p class="gate-lead">
-                I build digital experiences around growth, creativity, and self awareness.
-                Start here, then move deeper into what I stand for and what I create.
-            </p>
-            <div class="gate-actions">
-                <button class="gate-enter" id="begin-journey" type="button">Enter the journey</button>
+        <section class="welcome-gate intro-slide" id="welcome-gate" aria-label="Welcome section">
+            <div class="welcome-glow" aria-hidden="true"></div>
+            <div class="welcome-copy">
+                <p class="eyebrow">Welcome to my space</p>
+                <h1 class="gate-title">Davi.n3t</h1>
+                <p class="gate-lead">
+                    I build digital spaces for reflection, creativity, and meaningful connection.
+                    This is my little corner of the internet — a portfolio, a journal, and a creative playground.
+                </p>
+                <div class="gate-actions">
+                    <button class="gate-enter" id="begin-journey" type="button">Enter</button>
+                    <a class="gate-route" href="about.html#contact-section">Get in touch</a>
+                </div>
+                <div class="gate-paths" aria-label="Quick links">
+                    <a class="gate-route gate-route-lia" href="about.html">About me</a>
+                    <a class="gate-route" href="projects.html">Projects</a>
+                </div>
+                <p class="gate-scroll-hint" aria-hidden="true">Scroll to explore</p>
             </div>
-            <div class="gate-paths" aria-label="Choose your path">
-                <a class="gate-route gate-route-lia" href="about.html#contact-section">Get in Touch</a>
-                <a class="gate-route" href="about.html#more-about-me">More About Me</a>
-            </div>
-            <p class="gate-scroll-hint" aria-hidden="true">Scroll to see more</p>
         </section>
+
         <div class="home-brand" aria-label="Davi dot n3t">Davi.n3t</div>
 
         <section class="values-step intro-slide" id="home-values" aria-label="Values and direction">
-            <p class="eyebrow">What I stand for</p>
-            <h2 class="values-title">A path toward self-trust, self-love, and conscious creation.</h2>
+            <p class="eyebrow">My rhythm</p>
+            <h2 class="values-title">I create things that feel alive, thoughtful, and human.</h2>
             <p class="values-lead">
-                My work lives between creativity, spirituality, and tech. I want to guide people toward
-                self love, self trust, and their truest potential. This is the root of everything I build.
+                I work between technology, creativity, spirituality, and community. I care about building digital experiences that invite people to slow down, notice things, and feel more connected.
             </p>
-            <blockquote class="values-quote">I love the Universe therefore I must love myself.</blockquote>
-            <div class="values-actions">
-                <a class="values-primary" href="about.html#contact-section">Let's Collaborate</a>
-                <a class="values-secondary" href="about.html#more-about-me">More about me</a>
+            <div class="pill-row" aria-label="Themes and focus areas">
+                <span>Creative tech</span>
+                <span>Spirituality</span>
+                <span>Community</span>
+                <span>Design</span>
             </div>
-            <p class="values-scroll-hint">Scroll to check out more about me and other interesting stuff.</p>
+            <div class="values-actions">
+                <a class="values-primary" href="about.html">About me</a>
+                <a class="values-secondary" href="projects.html">See projects</a>
+            </div>
+            <p class="values-scroll-hint">A place for ideas, experiments, and meaningful work.</p>
         </section>
-        <section class="hero-shell intro-slide" aria-label="Welcome section">
+
+        <section class="hero-shell intro-slide" aria-label="Featured story">
             <img class="hero-bg" src="pictures/GrungeDavi.JPEG" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
             <div class="hero-content">
-                <p class="eyebrow">What I build</p>
-                <h2 class="hero-title">From inner work to digital worlds.</h2>
-                <p class="hero-lead">Scroll into the map below to explore my pages, projects, and communities.</p>
+                <p class="eyebrow">At the moment</p>
+                <h2 class="hero-title">Turning the space into a calmer, more intentional digital home.</h2>
+                <p class="hero-lead">
+                    I’m shaping this side of the internet as a place for my work, my ideas, and the people I want to connect with.
+                </p>
+                <div class="hero-links">
+                    <a href="about.html#more-about-me">Read more</a>
+                    <a href="about.html#contact-section">Let’s connect</a>
+                </div>
             </div>
         </section>
 
         <section class="destination-grid" id="home-map" aria-label="Main destinations">
             <article class="destination-card" style="--delay: 0s">
                 <a class="card-link" href="about.html">
-                    <img src="pictures/GrungeDavi.JPEG" alt="About – Who I am, what I build, what I'm looking for" loading="lazy" decoding="async">
+                    <img src="pictures/GrungeDavi.JPEG" alt="About me" loading="lazy" decoding="async">
                     <span class="card-label">
                         <span class="card-eyebrow-row eyebrow-portal">
                             <img class="card-eyebrow-icon" src="icons/user.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -83,7 +100,7 @@
 
             <article class="destination-card" style="--delay: 0.9s">
                 <a class="card-link" href="projects.html">
-                    <img src="pictures/pinkproject.jpg" alt="Build deck – Projects" loading="lazy" decoding="async">
+                    <img src="pictures/pinkproject.jpg" alt="Projects" loading="lazy" decoding="async">
                     <span class="card-label">
                         <span class="card-eyebrow-row eyebrow-portal">
                             <img class="card-eyebrow-icon" src="icons/portal.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -95,7 +112,7 @@
 
             <article class="destination-card" style="--delay: 1.8s">
                 <a class="card-link" href="solarpunk.html">
-                    <img src="pictures/solarpunk/starcity.jpg" alt="Build deck – Projects" loading="lazy" decoding="async">
+                    <img src="pictures/solarpunk/starcity.jpg" alt="Solar punk" loading="lazy" decoding="async">
                     <span class="card-label">
                         <span class="card-eyebrow-row eyebrow-portal">
                             <img class="card-eyebrow-icon" src="icons/solarpunk.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -106,20 +123,8 @@
             </article>
 
             <article class="destination-card" style="--delay: 2.7s">
-                <a class="card-link" href="vibedeck.html">
-                    <img src="pictures/musiclife.jpg" alt="Vibe deck – Music" loading="lazy" decoding="async">
-                    <span class="card-label">
-                        <span class="card-eyebrow-row eyebrow-music">
-                            <img class="card-eyebrow-icon" src="icons/music.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
-                        </span>
-                        <span class="card-title">Explore Music</span>
-                    </span>
-                </a>
-            </article>
-
-            <article class="destination-card" style="--delay: 3.6s">
                 <a class="card-link" href="messages.html">
-                    <img src="pictures/Galaxy-note.png" alt="Community deck – Star Notes" loading="lazy" decoding="async">
+                    <img src="pictures/Galaxy-note.png" alt="Star notes" loading="lazy" decoding="async">
                     <span class="card-label">
                         <span class="card-eyebrow-row eyebrow-galaxy">
                             <img class="card-eyebrow-icon" src="icons/starnotes.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -130,9 +135,66 @@
             </article>
         </section>
 
+        <section class="work-collection" aria-label="Selected project themes">
+            <div class="section-heading">
+                <p class="eyebrow">What I make</p>
+                <h2>Digital experiments with a human pulse.</h2>
+            </div>
+
+            <div class="project-bento">
+                <article class="mini-feature" aria-label="Creative coding">
+                    <div class="mini-feature-top">
+                        <span class="mini-tag">Creative coding</span>
+                        <span class="mini-index">01</span>
+                    </div>
+                    <h3>Web experiences that feel like a room, not a template.</h3>
+                    <p>I build interfaces that blend structure, feeling, and play — with room for experimentation.</p>
+                </article>
+
+                <article class="mini-feature" aria-label="Art direction">
+                    <div class="mini-feature-top">
+                        <span class="mini-tag">Art direction</span>
+                        <span class="mini-index">02</span>
+                    </div>
+                    <h3>Visual worlds shaped by atmosphere and intention.</h3>
+                    <p>From layout to palette, I like work that gives people a sense of place and emotional clarity.</p>
+                </article>
+
+                <article class="mini-feature" aria-label="Community and music">
+                    <div class="mini-feature-top">
+                        <span class="mini-tag">Music & ritual</span>
+                        <span class="mini-index">03</span>
+                    </div>
+                    <h3>Sound as a companion to creativity and focus.</h3>
+                    <p>Ambient textures, rhythm, and little rituals help shape the mood of the work I create.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="soundtrack-panel" aria-label="Soundtrack and listening vibe">
+            <div class="soundtrack-copy">
+                <p class="eyebrow">Current soundtrack</p>
+                <h2>Soft focus, late-night builds, warm synths, and a little cosmic drift.</h2>
+                <p>
+                    Music has always been part of my creative environment. It helps me think, design, and build spaces that feel alive.
+                </p>
+            </div>
+
+            <div class="soundtrack-card" aria-label="Listening mood card">
+                <span class="soundtrack-label">Now playing in the background</span>
+                <strong>Dreamy electronica / ambient / melodic house</strong>
+                <ul>
+                    <li>late-night rituals</li>
+                    <li>soft techno textures</li>
+                    <li>cinematic synth warmth</li>
+                </ul>
+                <a href="https://open.spotify.com/" target="_blank" rel="noreferrer">Open Spotify</a>
+            </div>
+        </section>
     </main>
-    <footer class="footercontainer" id="site-footer">
-    </footer>
+
+    <footer class="footercontainer" id="site-footer"></footer>
+
     <script src="shared-shell.js" defer></script>
     <script src="index-effects.js" defer></script>
 </body>

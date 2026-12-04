@@ -25,6 +25,13 @@ export const siteContent = {
         summary: 'A place where all my expression is dispayed and up for interpretation. What did Davi feel here? Why did they post that? Why do they dress like that? ',
         image: fashionSpiritPortal,
       },
+      {
+        id: 'discord',
+        short: 'Community',
+        title: 'The Tribe',
+        summary: 'A community for gamers, artists, and open-minded people to play, share ideas, and explore life together.',
+        image: '/assets/portals/tribe-portal.svg',
+      },
     ],
   },
   hero: {
@@ -46,40 +53,38 @@ export const siteContent = {
     
   ],
   about: {
-    eyebrow: 'The person behind the pixels',
-    title: 'I build because I want the digital world to feel more human.',
-    intro: 'I am Daviden(Davi for short) — a software developer, creative thinker, spiritual guide and digital community builder. I am passionate about tech, aesthetics, spirituality, and creating spaces where like-minded people can connect. On this page, you will find what I do, what I am working toward, and how to reach out.',
-    story: [
-      'I did not get into tech just to ship features. I started building because I wanted to understand myself, create meaningful things, and help people feel less alone in a noisy digital world.',
-      'Self-awareness, self-love, innovation and conscious creation shape my work. I care about how a product feels, whether it creates clarity instead of stress, and whether there is still room for curiosity.',
-      'I bring both structure and soul: clean implementation, curiosity, and strong collaboration. I like turning ideas into practical experiences without losing the human side.',
-    ],
-    quote: 'Straight up source consciousness manifesting through my human experience.',
+    eyebrow: 'Design, code, and self-expression',
+    title: 'From first idea to something you can explore.',
+    intro: "I'm David (Davi), a creative and tech-minded frontend student. I'm drawn to the point where visual ideas meet code—not only implementing a finished design, but helping shape the concept, experience, and interaction from the start.",
+    quote: "I don't just build websites. I create digital experiences that bring ideas, identities and imagination to life.",
     identity: [
       {
-        title: 'Why I Started',
-        text: 'I did not get into tech just to ship features. I started building because I wanted to understand myself, expand and innovate ideas, create meaningful things, and help people feel less alone in a noisy digital world.',
+        title: 'Design and development, together',
+        text: 'I like moving between the visual and the technical: understanding why something should feel a certain way, then helping make it work in a browser.',
       },
       {
-        title: 'What Shapes My Work',
-        text: 'Self-awareness, self-love, and conscious creation are my foundation. I care about how a product feels, how it supports people, and whether it creates clarity instead of stress.',
+        title: 'A digital world of my own',
+        text: 'My portfolio is also a creative project. It lets me explore how a personal identity can shape the way content is presented and experienced online.',
       },
       {
-        title: 'What You Can Expect From Me',
-        text: 'I bring both structure and soul: clean implementation, curiosity, and strong collaboration. I like turning ideas into practical experiences without losing the human side.',
+        title: 'Where I want to go',
+        text: 'I want to create digital experiences for people, creators, and businesses—spaces that feel true to who they are, rather than like another ready-made template.',
       },
     ],
-    buildAreas: [
-      { title: 'Web Development', text: 'Interactive JavaScript and React projects that turn ideas into useful, human-centered digital experiences.' },
-      { title: 'Creative Design', text: 'Interfaces where aesthetics and functionality work together, often with a little atmosphere and personality.' },
-      { title: 'Community & Values', text: 'Digital spaces that help people connect around creativity, spirituality, technology, and sustainability.' },
+    approach: [
+      { number: '01', title: 'Understand', text: 'Get to know the brief, the people, and what the experience needs to do.' },
+      { number: '02', title: 'Explore', text: 'Try concepts and visual directions through color, typography, shape, and layout.' },
+      { number: '03', title: 'Design & prototype', text: 'Shape the visual language and test how important interactions might work.' },
+      { number: '04', title: 'Build & refine', text: 'Bring the idea to life with frontend code, then test and improve the result.' },
+    ],
+    skillGroups: [
+      { title: 'Frontend', items: ['HTML', 'CSS', 'JavaScript', 'React', 'TypeScript', 'Responsive interfaces', 'Git & GitHub'] },
+      { title: 'Design & interaction', items: ['UX/UI', 'Visual design', 'Layout & typography', 'Prototyping', 'Interaction design', 'Adobe Photoshop', 'Adobe Illustrator'] },
     ],
     opportunities: [
-      { title: 'LIA / Internship', text: 'I am looking for a LIA placement where I can learn, contribute, and grow in a professional development team.', tag: 'Professional' },
-      { title: 'Creative Collaborations', text: 'I am open to working with creators, designers, and spiritual practitioners to build something meaningful together.', tag: 'Creative' },
-      { title: 'Community Connections', text: 'If you are interested in tech, spirituality, sustainability, or digital aesthetics, let us connect.', tag: 'Community' },
+      { title: 'LIA placement', text: 'I am looking for a LIA placement where I can contribute to real work, learn from a team, and develop across the design-to-frontend process.', tag: 'Learning & work' },
+      { title: 'Creative collaborations', text: 'I am open to working with people who want to shape a distinctive digital experience, from the first concept through to the finished build.', tag: 'Let’s make something' },
     ],
-    reflection: 'I am interested in the questions that live underneath everyday life: why we think the way we do, how our values shape our choices, and how we can become more present in the worlds we build.',
   },
   soundtrack: {
     label: 'Current soundtrack',

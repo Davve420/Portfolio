@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { getApp, getApps, initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js'
-import { addDoc, collection, getFirestore, limit, onSnapshot, orderBy, query, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js'
+import { collection, getFirestore, limit, onSnapshot, orderBy, query } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js'
 import './StarNotes.css'
 
 const firebaseConfig = {
@@ -15,22 +15,7 @@ const firebaseConfig = {
 const LOCAL_NOTES_KEY = 'davi_star_notes_local'
 const RATE_KEY = 'davi_note_ts'
 const AUDIO_MUTED_KEY = 'davi_star_notes_audio_muted'
-const GIPHY_KEY = 'RHhtjkTyAhj23zDDN4N8ndWMLbTCfCy6'
 const NOTE_LIMIT = 200
-
-async function withTimeout(promise, ms) {
-  let timeout
-  try {
-    return await Promise.race([
-      promise,
-      new Promise((_, reject) => {
-        timeout = window.setTimeout(() => reject(new Error('Saving this star timed out.')), ms)
-      }),
-    ])
-  } finally {
-    window.clearTimeout(timeout)
-  }
-}
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig)
 const notesCollection = collection(getFirestore(app), 'notes')
@@ -49,8 +34,27 @@ function isValidNote(note) {
   return note &&
     typeof note === 'object' &&
     typeof note.message === 'string' &&
-    typeof note.x === 'number' &&
-    typeof note.y === 'number'
+    note.message.length >= 2 &&
+    note.message.length <= 280 &&
+    (note.author == null || (typeof note.author === 'string' && note.author.length <= 32)) &&
+    Number.isFinite(note.x) &&
+    note.x >= 0 &&
+    note.x <= 100 &&
+    Number.isFinite(note.y) &&
+    note.y >= 0 &&
+    note.y <= 100 &&
+    (note.gifUrl == null || isGiphyUrl(note.gifUrl))
+}
+
+function isGiphyUrl(value) {
+  if (typeof value !== 'string') return false
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' &&
+      (url.hostname === 'giphy.com' || url.hostname.endsWith('.giphy.com'))
+  } catch {
+    return false
+  }
 }
 
 function getTimestamp(note) {
@@ -206,21 +210,14 @@ function StarNotes({ onClose }) {
     setHint('Looking for a little image…')
 
     try {
-      const url = new URL('https://api.giphy.com/v1/gifs/search')
-      url.searchParams.set('api_key', GIPHY_KEY)
+      const url = new URL('/.netlify/functions/giphy-search', window.location.origin)
       url.searchParams.set('q', search)
-      url.searchParams.set('limit', '9')
-      url.searchParams.set('rating', 'pg-13')
       const response = await fetch(url, { signal: controller.signal })
       if (!response.ok) throw new Error(`GIF search returned ${response.status}.`)
       const result = await response.json()
-      setGifResults((result.data || []).map((gif) => ({
-        id: gif.id,
-        title: gif.title || 'Choose this image',
-        preview: gif.images?.fixed_width_small?.url,
-        url: gif.images?.downsized?.url,
-      })).filter((gif) => gif.preview && gif.url))
-      if (!result.data?.length) setHint('No images found. Try another search.')
+      const gifs = Array.isArray(result.data) ? result.data : []
+      setGifResults(gifs.filter((gif) => isGiphyUrl(gif.preview) && isGiphyUrl(gif.url)))
+      if (!gifs.length) setHint('No images found. Try another search.')
     } catch (error) {
       console.error('Star Notes GIF search failed.', error)
       setHint(error.name === 'AbortError' ? 'GIF search took too long. Try again.' : 'GIF search is unavailable right now.')
@@ -249,21 +246,39 @@ function StarNotes({ onClose }) {
       gifUrl: selectedGif || null,
       x: pendingPosition?.x ?? Number((Math.random() * 75 + 10).toFixed(2)),
       y: pendingPosition?.y ?? Number((Math.random() * 70 + 10).toFixed(2)),
-      timestamp: Date.now(),
     }
     setIsSaving(true)
 
+    const controller = new AbortController()
+    const timeout = window.setTimeout(() => controller.abort(), 9000)
     try {
-      await withTimeout(addDoc(notesCollection, {
-        ...note,
-        createdAt: serverTimestamp(),
-      }), 9000)
+      const response = await fetch('/.netlify/functions/star-note', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(note),
+        signal: controller.signal,
+      })
+      if (response.status === 429) {
+        const error = new Error('You have added several stars recently. Try again later.')
+        error.code = 'rate-limit'
+        throw error
+      }
+      if (response.status === 400) {
+        const error = new Error('The note could not be accepted. Check its text or image and try again.')
+        error.code = 'invalid-note'
+        throw error
+      }
+      if (!response.ok) throw new Error(`Saving this star returned ${response.status}.`)
       setSyncStatus('Your star is part of the shared constellation.')
       markPost()
       closeForm()
     } catch (error) {
+      if (error.code === 'rate-limit' || error.code === 'invalid-note') {
+        setHint(error.message)
+        return
+      }
       console.error('Star Notes could not save to the shared constellation.', error)
-      const localNotes = saveLocally(note)
+      const localNotes = saveLocally({ ...note, timestamp: Date.now() })
       if (localNotes) {
         setNotes(localNotes)
         setSyncStatus('Saved in this browser. The shared constellation could not be reached.')
@@ -273,6 +288,7 @@ function StarNotes({ onClose }) {
         setSyncStatus('This note could not be saved. Please check your browser storage and try again.')
       }
     } finally {
+      window.clearTimeout(timeout)
       setIsSaving(false)
     }
   }

@@ -1,0 +1,63 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /solarpunk_commitments/{docId} {
+      allow read, write: if false;
+    }
+
+    match /solarpunk_counters/{docId} {
+      allow read, write: if false;
+    }
+
+    match /solarpunk_rate_limits/{docId} {
+      allow read, write: if false;
+    }
+
+    match /star_note_rate_limits/{docId} {
+      allow read, write: if false;
+    }
+
+    match /giphy_search_rate_limits/{docId} {
+      allow read, write: if false;
+    }
+
+    match /songRecommendations/{docId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly([
+                      'id',
+                      'song',
+                      'artist',
+                      'by',
+                      'description',
+                      'spotifyUrl',
+                      'likes',
+                      'createdAt',
+                      'createdAtMs'
+                    ])
+                    && request.resource.data.id is string
+                    && request.resource.data.song is string
+                    && request.resource.data.artist is string
+                    && request.resource.data.by is string
+                    && request.resource.data.description is string
+                    && request.resource.data.spotifyUrl is string
+                    && request.resource.data.likes is int
+                    && request.resource.data.likes >= 1
+                    && request.resource.data.song.size() > 0
+                    && request.resource.data.artist.size() > 0
+                    && request.resource.data.song.size() <= 90
+                    && request.resource.data.artist.size() <= 90
+                    && request.resource.data.by.size() <= 40
+                    && request.resource.data.description.size() <= 220
+                    && request.resource.data.id == docId;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+                    && request.resource.data.likes is int
+                    && request.resource.data.likes == resource.data.likes + 1;
+      allow delete: if false;
+    }
+
+    match /notes/{docId} {
+      allow read: if true;
+      allow create, update, delete: if false;
+    }
+  }
+}

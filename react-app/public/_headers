@@ -2,4 +2,5 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://www.gstatic.com; connect-src 'self' https://firestore.googleapis.com https://api.giphy.com; frame-src https://open.spotify.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests; img-src 'self' data: https://giphy.com https://*.giphy.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://www.gstatic.com; connect-src 'self' https://firestore.googleapis.com wss://firestore.googleapis.com https://firebaseinstallations.googleapis.com; frame-src https://discord.com https://open.spotify.com https://www.youtube.com
