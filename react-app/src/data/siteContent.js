@@ -50,6 +50,7 @@ export const siteContent = {
     { title: 'PlushieWorld', number: '07', description: 'A playful React shopping demo with a soft, collectible world.', image: '/assets/projects/plushie-world.png', href: 'https://plushieworld.netlify.app/', github: 'https://github.com/Davve420/PlushieWorldClient', type: 'React shopping demo' },
     { title: 'Hangman', number: '08', description: 'A small browser game and an early exercise in interaction design.', image: '/assets/projects/hangman.jpg', href: '/legacy/hangman/index.html', type: 'Browser mini game' },
     { title: 'Time Capsule', number: '09', description: 'An archive from my first web era, kept as part of the journey.', image: '/assets/projects/time-capsule.jpg', href: '/legacy/FirstPage/index.html', type: 'First web era archive' },
+    { title: 'Världsvän', number: '10', description: 'A travel inspiration experience for discovering places and finding the next destination.', image: '/assets/projects/world-friend.svg', href: 'https://varldsvan.netlify.app/', type: 'Travel discovery / React app' },
     
   ],
   about: {

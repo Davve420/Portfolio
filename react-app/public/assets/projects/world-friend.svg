@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b9d6c4"/>
+      <stop offset="0.52" stop-color="#6f9480"/>
+      <stop offset="1" stop-color="#263b34"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0b5"/>
+      <stop offset="1" stop-color="#e6b56a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="860" cy="190" r="86" fill="url(#sun)" opacity=".9"/>
+  <path d="M0 520 C170 430 310 470 470 390 C620 316 770 355 1200 210 L1200 800 L0 800 Z" fill="#536f63" opacity=".78"/>
+  <path d="M0 610 C210 520 360 590 540 485 C690 400 885 470 1200 340 L1200 800 L0 800 Z" fill="#31483f"/>
+  <path d="M0 690 C260 610 430 665 650 570 C820 495 1010 545 1200 470 L1200 800 L0 800 Z" fill="#1c2b26"/>
+  <g fill="#eef1e7" font-family="Georgia, serif">
+    <text x="82" y="130" font-size="68">Världsvän</text>
+    <text x="86" y="174" font-family="Arial, sans-serif" font-size="25" letter-spacing="8">DISCOVER THE WORLD</text>
+  </g>
+  <g fill="none" stroke="#f1dfb0" stroke-width="3" opacity=".7">
+    <circle cx="860" cy="190" r="112"/>
+    <path d="M748 190 C810 150 910 150 972 190"/>
+  </g>
+</svg>
