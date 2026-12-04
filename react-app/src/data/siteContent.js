@@ -54,10 +54,25 @@ export const siteContent = {
     
   ],
   about: {
-    eyebrow: 'Design, code, and self-expression',
-    title: 'From first idea to something you can explore.',
-    intro: "I'm David (Davi), a creative and tech-minded frontend student. I'm drawn to the point where visual ideas meet code—not only implementing a finished design, but helping shape the concept, experience, and interaction from the start.",
+    eyebrow: 'A personal space for conversation and creativity',
+    title: 'A space to find your way back to yourself.',
+    intro: "I'm David (Davi). I've had to learn how to stand strong, meet parts of myself that felt left behind, and keep making room to heal. I'm still in that process. I want to share what has helped me, listen to what life feels like for you, and leave room for you to find what feels true in your own experience.",
     quote: "I don't just build websites. I create digital experiences that bring ideas, identities and imagination to life.",
+    support: {
+      eyebrow: 'A conversation, not a course',
+      title: 'Your story, at your pace.',
+      intro: "I imagine these as open, human conversations about the things that feel difficult, the patterns you're trying to understand, and the parts of yourself you want to make room for.",
+      anchor: 'Your suffering can be your bridge.',
+      anchorContext: 'What has made you feel alone can also become a point of recognition with someone who understands.',
+      approach: "I can listen and share pieces of my own path and what has helped me. Not as a formula or a set of answers for you, but as another perspective to explore together. You decide what you want to share and what feels useful to take away.",
+      boundary: "This is an early idea, rooted in my lived experience—not therapy, counselling, or medical care. I'm exploring whether people would be interested; there is no course, program, or paid offer to book right now. Please don't include private or sensitive details in the interest form.",
+    },
+    supportSteps: [
+      { title: 'You bring what is present', text: 'A struggle, a question, or simply a feeling you have been carrying. You choose where we begin.' },
+      { title: 'I listen and share honestly', text: 'I can offer parts of my own story and the things that have helped me, while respecting that your experience is your own.' },
+      { title: 'We reflect, without a script', text: 'We can notice what resonates and what you might want to explore next. No pressure to reach a breakthrough.' },
+    ],
+    frontendIntro: "I also care deeply about the way ideas take shape online. I study frontend development and enjoy bringing visual direction, interaction, and code together to build digital spaces with a distinct point of view.",
     identity: [
       {
         title: 'Design and development, together',

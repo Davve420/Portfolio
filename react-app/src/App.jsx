@@ -763,9 +763,12 @@ function ContactForm() {
   return (
     <section className="contact-section" id="contact-section" aria-labelledby="contact-title">
       <div className="contact-copy">
-        <p className="eyebrow">Open to connection</p>
-        <h2 id="contact-title">LIA, collaboration, or a good conversation.</h2>
-        <p>Send a message and tell me what you are thinking about.</p>
+        <p className="eyebrow">A first step, if it feels right</p>
+        <h2 id="contact-title">Would you be interested in a conversation?</h2>
+        <p>
+          This is an interest check, not a booking. A short note is enough;
+          please leave out private or sensitive details for now.
+        </p>
       </div>
       <form
         className="contact-form"
@@ -791,6 +794,7 @@ function ContactForm() {
           <label htmlFor="contact-subject">Subject *</label>
           <select id="contact-subject" name="subject" required defaultValue="">
             <option value="" disabled>Choose one</option>
+            <option value="reflective-conversation">Reflective conversation — early interest</option>
             <option value="lia">LIA / Internship opportunity</option>
             <option value="collab">Creative collaboration</option>
             <option value="connect">Let&apos;s connect</option>
@@ -799,10 +803,17 @@ function ContactForm() {
           </select>
         </div>
         <div className="form-group">
-          <label htmlFor="contact-message">Message *</label>
-          <textarea id="contact-message" name="message" maxLength="2000" rows="6" required />
+          <label htmlFor="contact-message">What are you interested in? *</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            maxLength="1000"
+            rows="5"
+            placeholder="A sentence or two is plenty. Please don't share sensitive personal details."
+            required
+          />
         </div>
-        <button className="button button-primary contact-submit" type="submit">Send message</button>
+        <button className="button button-primary contact-submit" type="submit">Send an expression of interest</button>
       </form>
       {showThanks && (
         <div className="thanks-modal" role="dialog" aria-modal="true" aria-labelledby="thanks-title">
@@ -839,24 +850,51 @@ function AboutPage() {
           <p className="eyebrow">{siteContent.about.eyebrow}</p>
           <h1 id="about-title">{siteContent.about.title}</h1>
           <p>{siteContent.about.intro}</p>
+          <a className="button button-primary about-hero__cta" href="#contact-section">
+            Share your interest <span aria-hidden="true">↓</span>
+          </a>
         </div>
         <img src="/assets/hero-davi.jpeg" alt="Davi in a creative portrait" />
       </section>
-      <section className="quote-panel" aria-label="Creative direction"><span>“</span><p>{siteContent.about.quote}</p></section>
-      <ProjectPreview />
       <section className="about-section" id="more-about-me" aria-labelledby="more-about-title">
         <div className="section-heading">
-          <p className="eyebrow">The bigger picture</p>
-          <h2 id="more-about-title">What draws me to this work, and where I hope it can lead.</h2>
+          <p className="eyebrow">{siteContent.about.support.eyebrow}</p>
+          <h2 id="more-about-title">{siteContent.about.support.title}</h2>
+          <p className="section-heading__intro">{siteContent.about.support.intro}</p>
         </div>
+        <blockquote className="support-quote">
+          <p>{siteContent.about.support.anchor}</p>
+          <footer>{siteContent.about.support.anchorContext}</footer>
+        </blockquote>
+        <div className="support-steps">
+          {siteContent.about.supportSteps.map((step, index) => (
+            <article className="support-step" key={step.title}>
+              <span className="support-step__number">0{index + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </article>
+          ))}
+        </div>
+        <p className="support-boundary">{siteContent.about.support.approach}</p>
+        <p className="support-disclaimer">{siteContent.about.support.boundary}</p>
+      </section>
+      <ContactForm />
+      <section className="about-section about-frontend" id="my-approach" aria-labelledby="approach-title">
+        <div className="section-heading">
+          <p className="eyebrow">Another way I help ideas take shape</p>
+          <h2 id="approach-title">Creative frontend, built around people.</h2>
+          <p className="section-heading__intro">{siteContent.about.frontendIntro}</p>
+        </div>
+        <section className="quote-panel" aria-label="Creative direction"><span>“</span><p>{siteContent.about.quote}</p></section>
+        <ProjectPreview />
         <div className="identity-grid">
           {siteContent.about.identity.map((item) => <article className="info-card" key={item.title}><h3>{item.title}</h3><p>{item.text}</p></article>)}
         </div>
       </section>
-      <section className="about-section" id="my-approach" aria-labelledby="approach-title">
+      <section className="about-section" aria-labelledby="approach-detail-title">
         <div className="section-heading">
-          <p className="eyebrow">My approach</p>
-          <h2 id="approach-title">Understand the feeling. Explore the form. Make it real.</h2>
+          <p className="eyebrow">How I approach digital work</p>
+          <h2 id="approach-detail-title">Understand the feeling. Explore the form. Make it real.</h2>
         </div>
         <ol className="approach-list">
           {siteContent.about.approach.map((step) => (
@@ -885,12 +923,11 @@ function AboutPage() {
         </div>
       </section>
       <section className="about-section" id="lia-focus" aria-labelledby="looking-title">
-        <div className="section-heading"><p className="eyebrow">Work & collaboration</p><h2 id="looking-title">A place to learn, contribute, and make something with care.</h2></div>
+        <div className="section-heading"><p className="eyebrow">Frontend & collaboration</p><h2 id="looking-title">A place to learn, contribute, and make something with care.</h2></div>
         <div className="opportunity-grid">
           {siteContent.about.opportunities.map((item) => <article className="info-card" key={item.title}><h3>{item.title}</h3><p>{item.text}</p><span className="card-tag">{item.tag}</span></article>)}
         </div>
       </section>
-      <ContactForm />
     </>
   )
 }
