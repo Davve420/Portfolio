@@ -52,6 +52,10 @@ Star Notes is a React component in [`src/components/StarNotes.jsx`](./src/compon
 
 The camera-roll selection and accessible captions are in [`src/data/expressionPhotos.js`](./src/data/expressionPhotos.js). Original photos are kept in `src/assets/expression/cameraroll`; the site uses their resized WebP copies in `public/assets/expression/cameraroll` so the full-resolution originals are not shipped to visitors.
 
+### Expression videos
+
+The unfiltered local video list and its display order are in [`src/data/expressionVideos.js`](./src/data/expressionVideos.js). Adding a video is a manual change and needs a new deployment. Put MP4 files in `public/assets/expression/videos`; they are publicly accessible as part of the site. Use H.264 video with AAC audio for broad browser support. The Expression video wall flows with each clip's natural aspect ratio.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)

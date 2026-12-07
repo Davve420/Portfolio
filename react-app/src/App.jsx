@@ -3,6 +3,7 @@ import { siteContent } from './data/siteContent'
 import { shrineCategories } from './data/shrineCategories'
 import { shrineTopTracks } from './data/shrineTopTracks'
 import { expressionPhotos } from './data/expressionPhotos'
+import { expressionVideos } from './data/expressionVideos'
 import shrineEntries from './data/shrineEntries.json'
 import DiscordCommunityPage from './components/DiscordCommunityPage'
 import projectsPortal from './assets/projects-portal.gif'
@@ -600,7 +601,7 @@ function ExpressionRoom() {
     <section className="expression-page" aria-labelledby="expression-title">
       <header className="expression-heading">
         <div className="expression-heading__index">
-          <span className="expression-heading__symbol" aria-hidden="true">✳</span>
+          <StarburstIcon className="expression-heading__symbol" />
           <p className="eyebrow">A personal field journal</p>
           <span className="expression-heading__edition">VOL. 01 — STILL BECOMING</span>
         </div>
@@ -722,9 +723,42 @@ function ExpressionRoom() {
         </div>
       </section>
 
+      <section className="expression-videos" aria-labelledby="expression-videos-title">
+        <header className="expression-videos__heading">
+          <div>
+            <p className="eyebrow">Less thinking, more posting</p>
+            <h2 id="expression-videos-title">A few things I put out there.</h2>
+          </div>
+          <p>Outfits, things on my mind, and whatever else felt worth keeping.</p>
+        </header>
+
+        {expressionVideos.length ? (
+          <div className="expression-video-grid">
+            {expressionVideos.map((video, index) => (
+              <article className="expression-video" key={video.id}>
+                <div className="expression-video__meta">
+                  <span>Clip {String(index + 1).padStart(2, '0')}</span>
+                  <span>Saved here</span>
+                </div>
+                <div className="expression-video__media">
+                  <video controls playsInline preload="metadata" aria-label={`Expression video ${index + 1}`}>
+                    <source src={video.video} type="video/mp4" />
+                    Your browser does not support embedded videos.
+                  </video>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p className="expression-videos__empty">
+            Nothing in this corner yet. Maybe I&apos;ll add something when it feels right.
+          </p>
+        )}
+      </section>
+
       <footer className="expression-colophon">
         <span>Some things are better felt than explained.</span>
-        <span>Made of memory, instinct & becoming <b aria-hidden="true">✳</b></span>
+        <span>Made of memory, instinct & becoming <StarburstIcon className="expression-colophon__symbol" /></span>
       </footer>
     </section>
   )

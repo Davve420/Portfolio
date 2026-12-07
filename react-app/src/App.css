@@ -1049,7 +1049,7 @@ h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; font-weight: 600; }
 }
 
 .expression-heading__index { align-self: start; }
-.expression-heading__symbol { display: block; margin-bottom: 1.3rem; color: #d7b47e; font-size: 1.5rem; }
+.expression-heading__symbol { display: block; width: 1.5rem; height: 1.5rem; margin-bottom: 1.3rem; color: #d7b47e; }
 .expression-heading__index .eyebrow { margin-bottom: 0.4rem; color: #d7b47e; }
 .expression-heading__edition { color: rgba(245, 245, 245, 0.42); font: 0.6rem 'Space Grotesk', sans-serif; letter-spacing: 0.13em; }
 
@@ -1361,8 +1361,23 @@ h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; font-weight: 600; }
 .expression-camera__frame img { display: block; width: 100%; aspect-ratio: 0.8 / 1; object-fit: cover; }
 .expression-camera__frame > span { position: absolute; right: 0.3rem; bottom: 0.3rem; color: #fff; font: 0.56rem 'Space Grotesk', sans-serif; text-shadow: 0 1px 5px #000; }
 
+.expression-videos { margin: 2rem 0 3rem; padding: clamp(1.2rem, 4vw, 2.6rem); border: 1px solid rgba(255, 255, 255, 0.13); background: linear-gradient(145deg, rgba(20, 17, 19, 0.92), rgba(11, 11, 15, 0.9)); }
+.expression-videos__heading { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 1.5rem; }
+.expression-videos__heading .eyebrow { color: #d7b47e; }
+.expression-videos__heading h2 { max-width: 17ch; margin: 0; color: #f0e8dc; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.03; }
+.expression-videos__heading > p { max-width: 34ch; margin: 0 0 0.2rem; color: var(--muted); font-size: 0.8rem; line-height: 1.75; }
+.expression-video-grid { columns: 3 14rem; column-gap: 1.25rem; }
+.expression-video { display: inline-block; width: 100%; min-width: 0; margin: 0 0 1.25rem; padding: 0.75rem; break-inside: avoid; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.025); vertical-align: top; }
+.expression-video:nth-child(4n + 2) { transform: rotate(0.55deg); border-color: rgba(215, 180, 126, 0.34); }
+.expression-video:nth-child(5n + 3) { transform: rotate(-0.45deg); }
+.expression-video__meta { display: flex; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.65rem; color: rgba(245, 245, 245, 0.56); font: 0.58rem 'Space Grotesk', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+.expression-video__meta span:last-child { color: rgba(215, 180, 126, 0.72); }
+.expression-video__media { width: 100%; overflow: hidden; background: #08090c; }
+.expression-video__media video { display: block; width: 100%; height: auto; border: 0; }
+.expression-videos__empty { margin: 0; padding: 1.2rem 0; color: rgba(245, 245, 245, 0.56); font: italic 0.85rem Georgia, serif; }
+
 .expression-colophon { display: flex; justify-content: space-between; gap: 1rem; padding: 1.35rem clamp(0.4rem, 3vw, 2rem) 0; border-top: 1px solid rgba(255, 255, 255, 0.14); color: rgba(245, 245, 245, 0.48); font: 0.62rem 'Space Grotesk', sans-serif; letter-spacing: 0.06em; }
-.expression-colophon b { margin-left: 0.4rem; color: #d7b47e; font-size: 0.9rem; }
+.expression-colophon__symbol { width: 0.75rem; height: 0.75rem; margin-left: 0.4rem; color: #d7b47e; vertical-align: -0.08em; }
 
 @media (max-width: 720px) {
   .expression-page { padding-top: 2rem; }
@@ -1408,6 +1423,8 @@ h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; font-weight: 600; }
   .expression-camera__heading { align-items: flex-start; flex-direction: column; gap: 0.8rem; }
   .expression-camera__layout { grid-template-columns: 1fr; }
   .expression-camera__photo { aspect-ratio: 0.88 / 1; }
+  .expression-videos__heading { align-items: flex-start; flex-direction: column; gap: 0.8rem; }
+  .expression-video-grid { columns: 2; }
   .expression-colophon { flex-direction: column; }
 }
 
@@ -1416,6 +1433,8 @@ h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; font-weight: 600; }
   .expression-spread { padding-right: 0.3rem; padding-left: 0.3rem; }
   .expression-note { padding: 1.5rem 1.2rem; }
   .expression-camera { padding: 1rem; }
+  .expression-videos { padding: 1rem; }
+  .expression-video-grid { columns: 1; }
   .expression-camera__frame { flex-basis: 3.8rem; }
 }
 
